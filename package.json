@@ -1,0 +1,14 @@
+{
+  "name": "save-jeju",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node preview.mjs",
+    "build": "node build.mjs",
+    "test": "node verify.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "description": "Save Jeju | 제주 기름 유출 현황과 해안 방제 기록"
+}

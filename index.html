@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="진도 해상 선박 충돌 이후 제주 해안의 기름 유입 지역, 폐유와 폐기물 수거 실적, 자원봉사 참여 방법을 확인하세요.">
+<title>세이브제주 | 제주 기름 유출 현황</title>
+<link rel="icon" href="logo.svg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="PretendardVariable.woff2">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="observe.css">
+<script defer src="coast.js"></script>
+<script defer src="map.js"></script>
+<script defer src="main.js"></script>
+<script defer src="observe.js"></script>
+</head>
+<body>
+<a class="skip" href="#overview">본문 바로가기</a>
+<header><div class="wrap bar">
+ <a class="brand" href="#overview" aria-label="Save Jeju 처음으로"><img src="logo.svg" alt="" width="40" height="40">Save<span>Jeju</span></a>
+ <nav aria-label="현황판 메뉴">
+  <a href="#overview" class="current">종합<span>&nbsp;현황</span></a>
+  <a href="#region"><span>피해&nbsp;</span>지도</a>
+  <a href="#satellite">위성<span>&nbsp;비교</span></a>
+  <a href="#news">소식</a>
+  <a href="#history">수거<span>&nbsp;추이</span></a>
+  <button data-do="volunteer"><span>자원</span>봉사</button>
+ </nav>
+ <div class="tools"><button data-do="sources"><i data-icon="book"></i>자료 출처</button><span class="rule"></span><button aria-label="공지사항 보기" data-do="notices" class="bell"><i data-icon="bell"></i></button></div>
+</div></header>
+<main class="wrap" id="overview">
+ <div class="intro">
+   <div class="title"><h1>제주 기름 유출 현황</h1><button id="since" data-do="accident" aria-label="사고 경과 보기"></button></div>
+   <div class="stamp"><i data-icon="clock"></i><span id="updated">집계 불러오는 중</span><button id="refresh" data-do="refresh" title="새 집계 확인" aria-label="새 집계 확인"><i data-icon="refresh"></i></button></div>
+ </div>
+ <noscript>이 현황판은 자바스크립트를 켜야 볼 수 있습니다.</noscript>
+ <div class="metrics" id="metrics"></div>
+ <div class="columns">
+  <section class="panel mapPanel" id="region" aria-labelledby="map-title">
+   <div class="sectionHead"><h2 id="map-title"><i data-icon="map"></i>피해 현황 지도</h2>
+    <div class="switch" aria-label="지도 범위" role="group"><button data-scope="jeju" aria-pressed="true">제주 본섬</button><button data-scope="all" aria-pressed="false">전체 해역</button></div>
+   </div>
+   <div class="map" id="map" role="region" tabindex="0" aria-label="지역별 기름 유입 기록. 방향키로 이동, 더하기와 빼기 키로 확대, 축소할 수 있습니다.">
+    <div id="cartography"></div>
+    <div id="towns"></div><div id="points"></div>
+    <div class="north" aria-hidden="true"><b>N</b><svg width="19" height="23" viewBox="0 0 20 24"><path d="M10 0 1 23l9-5Z" fill="#375a6b"/><path d="M10 0v18l9 5Z" fill="#86a7b6"/></svg></div>
+    <button class="mapBtn expand" data-do="expand" title="지도 크게 보기" aria-label="지도 크게 보기"><i data-icon="expand"></i></button>
+    <div class="zoom"><button class="mapBtn" data-do="in" title="확대" aria-label="확대"><i data-icon="plus"></i></button><button class="mapBtn" data-do="out" title="축소" aria-label="축소"><i data-icon="minus"></i></button><button class="mapBtn" data-do="reset" title="지도 위치 초기화" aria-label="지도 위치 초기화"><i data-icon="target"></i></button></div>
+    <div class="legend"><span>해안 유입</span><span>해상 발견</span><span hidden id="originKey">사고 지점</span></div>
+   </div>
+   <div class="mapCaption"><span>보도된 대표 위치이며 실제 오염 범위와 다를 수 있습니다.</span><button data-do="list"><i data-icon="list"></i>지역 목록</button></div>
+  </section>
+  <div class="side">
+   <section class="panel volunteer" id="volunteer">
+    <h2><i data-icon="heart"></i>자원봉사 안내</h2>
+    <p id="plan"></p>
+    <button class="primary" data-do="volunteer">봉사 참여 방법 보기</button>
+   </section>
+   <section class="panel notices">
+    <div class="sectionHead"><h2><i data-icon="megaphone"></i>주요 공지</h2><button class="more" data-do="notices">전체 보기</button></div>
+    <div id="bulletin"></div>
+   </section>
+  </div>
+  <section class="panel satPanel" id="satellite" aria-labelledby="satTitle">
+   <div class="sectionHead">
+    <h2 id="satTitle"><i data-icon="sat"></i>위성사진 비교</h2>
+    <div class="switch" aria-label="영상 종류" role="group"><button data-view="daily" aria-pressed="true">일별 위성</button><button data-view="local" aria-pressed="false">내 사진</button></div>
+   </div>
+   <div class="observatory">
+    <div class="stageBox">
+     <div id="split" class="split" style="--cut:50%">
+      <div id="layerB" class="imageLayer"></div><div id="layerA" class="imageLayer"></div>
+      <div class="cap capA" id="capA"></div><div class="cap capB" id="capB"></div>
+      <div id="divider"><span><svg width="22" height="17" viewBox="0 0 22 17" aria-hidden="true"><path d="M7 4 3 8.5 7 13M15 4l4 4.5-4 4.5" fill="none" stroke="#153b47" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></svg></span></div>
+      <input type="range" min="0" max="100" id="wipe" value="50" aria-label="두 사진 비교 경계" aria-valuetext="왼쪽 50%, 오른쪽 50%">
+      <button type="button" id="bigPhoto" aria-label="위성사진 크게 보기" title="위성사진 크게 보기"><i data-icon="expand"></i></button>
+     </div>
+     <div class="visualFoot"><span id="photoCredit"></span><button id="reloadPhotos" hidden>다시 시도</button></div>
+    </div>
+    <div class="controlBox">
+     <div id="dailyBox">
+      <div class="rowlabel"><strong>관측 해역</strong><button class="hintLink" id="radar"><i data-icon="waves"></i>레이더 영상</button></div>
+      <div class="areas" role="group" aria-label="해역 선택"><button data-area="route" aria-pressed="true">진도~제주</button><button data-area="jeju" aria-pressed="false">제주 본섬</button><button data-area="east" aria-pressed="false">동부 해안</button></div>
+      <div class="dates"><label>기준일<input id="dateA" type="date" min="2026-12-24" value="2026-12-25"></label><label>비교일<input id="dateB" type="date" min="2026-12-24" value="2026-12-29"></label></div>
+      <div id="dateWarning" role="status"></div>
+      <div class="film"><button class="play" id="play"><i data-icon="play"></i>하루씩 재생</button><input aria-label="시점 이동" type="range" id="scrub" min="0" max="8" value="5"><output id="frameDay" for="scrub">12.29</output></div>
+      <div class="rowlabel overlayRow"><label for="overlay">당일까지 보고된 지점 표시</label><input type="checkbox" role="switch" id="overlay" checked></div>
+      <div class="satLegend" id="satLegend"><span>사고 해역</span><span>해상 발견</span><span>해안 유입</span></div>
+      <div class="eventNote" id="satEvent"></div><button id="matchedTotals" hidden></button>
+      <button id="returnSplit" hidden class="secondary">두 날짜 비교로 돌아가기</button>
+      <div class="sensorRow"><label for="satSensor">영상 출처</label><select id="satSensor"><option value="auto">자동 선택</option><option value="viirs">NOAA-20 · VIIRS</option><option value="aqua">Aqua · MODIS</option></select></div>
+     </div>
+     <div id="localBox" hidden>
+       <strong>같은 구역의 사진 두 장 선택</strong>
+       <p>촬영 시각이 다른 위성사진이나 항공사진을 올려 비교하세요. 사진은 이 탭에서만 열리며 서버에 전송되지 않습니다.</p>
+       <div id="localSlots"></div><button class="secondary" id="clearLocal">사진 지우기</button>
+       <p>같은 범위와 방향, 축척으로 저장한 사진을 사용하세요. 위치가 자동으로 맞춰지지 않습니다.</p>
+     </div>
+    </div>
+   </div>
+   <div class="satInfo"><i data-icon="info"></i><span id="satInfoText">점은 현장 보고를 바탕으로 표시한 누적 위치입니다. 구름과 파도의 영향으로 위성사진만으로는 기름띠의 이동이나 방제 효과를 판단하기 어렵습니다.</span></div>
+  </section>
+  <section class="panel newsPanel" id="news" aria-labelledby="newsTitle">
+   <div class="sectionHead">
+    <h2 id="newsTitle"><i data-icon="press"></i>관련 기사와 발표</h2>
+    <div class="switch" role="group" aria-label="소식 분류"><button data-news="all" aria-pressed="true">전체</button><button data-news="official" aria-pressed="false">기관 발표</button><button data-news="news" aria-pressed="false">기사</button></div>
+   </div>
+   <div class="newsTools"><span id="feedStamp" role="status">저장된 자료 확인 중</span><button id="feedInfo">수집 상태</button></div>
+   <div id="feed"></div>
+   <button class="loadMore" id="moreFeed">소식 더 보기</button>
+  </section>
+  <section class="panel trends" id="history" aria-labelledby="history-title">
+    <div class="sectionHead"><h2 id="history-title"><i data-icon="chart"></i>누적 수거량 추이</h2>
+    <div class="switch" role="group" aria-label="수거물 종류"><button data-series="oil" aria-pressed="true">폐유</button><button data-series="waste" aria-pressed="false">폐기물</button></div></div>
+    <div id="chart"></div>
+    <div class="chartFoot"><span>발표된 집계 시점만 표시합니다.</span><button data-do="table"><i data-icon="table"></i>표로 보기</button></div>
+  </section>
+  <section class="panel timeline">
+    <div class="sectionHead"><h2><i data-icon="timeline"></i>사고 타임라인</h2><button class="more" data-do="events">전체 보기</button></div>
+    <div id="eventList"></div>
+  </section>
+ </div>
+ <aside class="notes"><i data-icon="info"></i><p>수거한 폐유에는 바닷물이 포함되어 있어 유출량과 비교해 방제율을 계산할 수 없습니다.</p><button data-do="rate">집계 기준</button></aside>
+</main>
+<footer><div class="wrap foot"><div><b>Save Jeju</b><span>공개 발표와 보도를 정리한 비공식 현황판입니다.</span></div><button data-do="sources">자료 출처 및 갱신 기준</button></div></footer>
+<dialog id="popup" aria-labelledby="modalTitle"><div class="modalHead"><h2 id="modalTitle"></h2><button aria-label="닫기" data-do="close"><i data-icon="x"></i></button></div><div id="modalBody"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
